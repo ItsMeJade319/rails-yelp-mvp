@@ -1,0 +1,7 @@
+<%= form_with model: [@restaurant, @review] do |f| %>
+  <%= f.label :content %>
+  <%= f.text_field :content %>
+  <%= f.label :rating %>
+  <%= f.select :rating, ["0", "1", "2", "3", "4", "5"]  %>
+  <%= f.submit %>
+<% end %>

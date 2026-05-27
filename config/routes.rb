@@ -5,6 +5,18 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # get "/restaurants", to: "restaurants#index", as: "restaurants"
+  # get "/restaurants/:id/edit", to: "restaurants#edit", as: "edit_restaurant"
+  # patch "/restaurants/:id", to: "restaurants#update"
+  # get "/restaurants/new", to: "restaurants#new", as: "new_restaurant"
+  # post "/restaurants", to: "restaurants#create"
+  # delete "/restaurants/:id", to: "restaurants#destroy"
+  # get "/restaurants/:id", to: "restaurants#show", as: "restaurant"
+
+  resources :restaurants do
+    resources :reviews, only: [ :index, :new, :create ]
+  end
+  resources :reviews, only: [ :show, :edit, :update, :destroy ]
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker

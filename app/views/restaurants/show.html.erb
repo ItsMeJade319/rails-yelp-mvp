@@ -1,0 +1,12 @@
+<h1><%= @restaurant.name %></h1>
+
+<div>
+  <ul>
+    <li><%= @restaurant.address %></li>
+    <li><%= @restaurant.phone_number %></li>
+    <li><%= @restaurant.category %></li>
+  </ul>
+</div>
+
+<div>
+<%= link_to "Edit restaurant", edit_restaurant_path %> | <%= link_to "Go back to restaurants list", restaurants_path %> | <%= link_to "Add Review", new_restaurant_review_path(@restaurant) %>
